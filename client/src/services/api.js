@@ -1,12 +1,12 @@
 
 import axios from 'axios';
 
-const backendURL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
-
 const api = axios.create({
-  baseURL: backendURL ? `${backendURL}/api` : '/api',
+  baseURL: 'https://us-coded-1.onrender.com/api',
   timeout: 60000,
-  headers: { 'Content-Type': 'application/json' },
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });
 
 // Request interceptor: attach JWT token
@@ -47,10 +47,17 @@ api.interceptors.response.use(
 
 // Authentication
 export const authApi = {
-  login: (credentials) => api.post('/auth/login', credentials),
-  register: (data) => api.post('/auth/register', data),
-  getMe: () => api.get('/auth/me'),
-  forgotPassword: (data) => api.post('/auth/forgot-password', data),
+  login: (credentials) =>
+    api.post('/auth/login', credentials),
+
+  register: (data) =>
+    api.post('/auth/register', data),
+
+  getMe: () =>
+    api.get('/auth/me'),
+
+  forgotPassword: (data) =>
+    api.post('/auth/forgot-password', data),
 };
 
 // Projects
@@ -87,37 +94,71 @@ export const dashboardApi = {
 
 // Employee self-service
 export const employeeApi = {
-  getDashboard: () => api.get('/employee/dashboard'),
-  getMyTasks: (params) => api.get('/employee/tasks', { params }),
-  getMyTaskById: (id) => api.get(`/employee/tasks/${id}`),
+  getDashboard: () =>
+    api.get('/employee/dashboard'),
+
+  getMyTasks: (params) =>
+    api.get('/employee/tasks', { params }),
+
+  getMyTaskById: (id) =>
+    api.get(`/employee/tasks/${id}`),
+
   updateMyTaskStatus: (id, data) =>
     api.put(`/employee/tasks/${id}/status`, data),
+
   addComment: (id, data) =>
     api.post(`/employee/tasks/${id}/comment`, data),
-  getMyProfile: () => api.get('/employee/profile'),
-  updateMyProfile: (data) => api.put('/employee/profile', data),
+
+  getMyProfile: () =>
+    api.get('/employee/profile'),
+
+  updateMyProfile: (data) =>
+    api.put('/employee/profile', data),
 };
 
 // Artificial Intelligence
 export const aiApi = {
   analyze: () => api.get('/ai/analyze'),
-  getPredictions: () => api.get('/ai/predictions'),
-  getRisks: () => api.get('/ai/risks'),
-  getTaskPriority: () => api.get('/ai/tasks/priority'),
-  getWorkload: () => api.get('/ai/workload'),
-  getBriefing: () => api.get('/ai/briefing'),
+
+  getPredictions: () =>
+    api.get('/ai/predictions'),
+
+  getRisks: () =>
+    api.get('/ai/risks'),
+
+  getTaskPriority: () =>
+    api.get('/ai/tasks/priority'),
+
+  getWorkload: () =>
+    api.get('/ai/workload'),
+
+  getBriefing: () =>
+    api.get('/ai/briefing'),
+
   getRecommendations: (params) =>
     api.get('/ai/recommendations', { params }),
+
   acceptRecommendation: (id) =>
     api.post(`/ai/recommendations/${id}/accept`),
+
   dismissRecommendation: (id) =>
     api.post(`/ai/recommendations/${id}/dismiss`),
-  simulate: (data) => api.post('/ai/simulate', data),
-  ask: (question) => api.post('/ai/ask', { question }),
+
+  simulate: (data) =>
+    api.post('/ai/simulate', data),
+
+  ask: (question) =>
+    api.post('/ai/ask', { question }),
+
   employeeAsk: (question) =>
     api.post('/ai/employee/ask', { question }),
-  triggerAnalysis: () => api.post('/ai/analyze/trigger'),
-  getHistory: () => api.get('/ai/history'),
+
+  triggerAnalysis: () =>
+    api.post('/ai/analyze/trigger'),
+
+  getHistory: () =>
+    api.get('/ai/history'),
 };
 
 export default api;
+
